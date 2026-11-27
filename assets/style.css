@@ -106,3 +106,9 @@ dialog .button {margin-top:1rem}
 @media(prefers-reduced-motion:reduce) {
   *, *::before, *::after {transition:none !important; animation:none !important; scroll-behavior:auto !important}
 }
+
+.detail-photos img {
+  aspect-ratio:auto;
+  object-fit:contain;
+  max-height:65vh;
+}

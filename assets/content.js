@@ -29,7 +29,12 @@ export const projects = [
   {
     id: "zipper-pouch", category: "accessories", title: "Quilted zipper pouch",
     description: "A handmade fabric pouch with quilted stitching and a zip closure.",
-    photos: [],
+    photos: [
+      { src: "assets/photos/pouch-on-wood.webp", alt: "Blue and cream quilted floral pouch with a dark zipper on a wooden surface" },
+      { src: "assets/photos/pouch-four-views.webp", alt: "Four angles of the quilted pouch, including its open lining" },
+      { src: "assets/photos/pouch-three-views.webp", alt: "Three views showing the blue floral and cream patterned sides of the pouch" },
+      { src: "assets/photos/pouch-in-sunlight.webp", alt: "Quilted floral pouch in warm sunlight on a wooden table" },
+    ],
   },
   {
     id: "corner-bookmarks", category: "accessories", title: "Fabric corner bookmarks",
@@ -49,7 +54,10 @@ export const projects = [
   {
     id: "upcycled-clothing", category: "sewing", title: "Upcycled & bohemian clothing",
     description: "A collection for experiments in upcycling and bohemian clothing.",
-    photos: [],
+    photos: [
+      { src: "assets/photos/patchwork-hoodie.webp", alt: "Patchwork hoodie with a pointed hood, spiral motif and front pocket" },
+      { src: "assets/photos/paisley-top.webp", alt: "Close view of a sleeveless dark paisley top with a drawstring hem" },
+    ],
   },
 ];
 
