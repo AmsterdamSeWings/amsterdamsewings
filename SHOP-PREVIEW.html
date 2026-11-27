@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AmsterdamSeWings Shop Preview</title></head><body style="margin:0">
+<div id="amsterdam-shop-preview">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;600&display=swap');
+#amsterdam-shop-preview{color:#25382e;background:#f5efe2;font:1rem/1.5 "DM Sans",sans-serif}
+#amsterdam-shop-preview *{box-sizing:border-box}
+#amsterdam-shop-preview header{display:flex;align-items:center;gap:.7rem;padding:.8rem 5%;background:#fbf7ee;flex-wrap:wrap}
+#amsterdam-shop-preview header img{width:48px;height:48px;border-radius:50%}
+#amsterdam-shop-preview header strong{font:600 1.65rem/1 "Cormorant Garamond",Georgia,serif;margin-right:auto}
+#amsterdam-shop-preview h1,#amsterdam-shop-preview h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+#amsterdam-shop-preview h1{font-size:clamp(2.7rem,7vw,5rem);line-height:1;margin:.45rem 0 .65rem}
+#amsterdam-shop-preview .introduction{padding:2.9rem 5%;background:#283c30;color:#fbf7ee}
+#amsterdam-shop-preview .preview-label{color:#f0cf91;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+#amsterdam-shop-preview .catalog{padding:1.4rem 5% 2.4rem}
+#amsterdam-shop-preview .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+#amsterdam-shop-preview button{padding:.52rem .85rem;min-height:44px;border:1px solid #756b55;border-radius:.22rem;background:#fbf7ee;color:#25382e;font:600 .88rem "DM Sans",sans-serif;cursor:pointer}
+#amsterdam-shop-preview button[aria-pressed=true],#amsterdam-shop-preview .add{background:#344b3f;color:white;border-color:#344b3f}
+#amsterdam-shop-preview button:focus-visible{outline:3px solid #b77861;outline-offset:3px}
+#amsterdam-shop-preview .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,183px),1fr));gap:1rem}
+#amsterdam-shop-preview article{background:#fbf7ee;border:1px solid #d8ccb5;min-width:0}
+#amsterdam-shop-preview article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#amsterdam-shop-preview .listing{display:grid;gap:.45rem;padding:.85rem}
+#amsterdam-shop-preview h3{font-size:1.55rem;line-height:1.05;margin:0}
+#amsterdam-shop-preview .type{font-size:.82rem;color:#69513c}
+#amsterdam-shop-preview aside{padding:1rem 5%;background:#ebe2ce}
+#amsterdam-shop-preview aside h2{margin:0;font:600 1.75rem "Cormorant Garamond",Georgia,serif}
+#amsterdam-shop-preview li{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-block:.4rem}
+#amsterdam-shop-preview ul{padding:0}
+#amsterdam-shop-preview [hidden]{display:none!important}
+</style>
+<header><img alt="" src="assets/logo.webp"><strong>AmsterdamSeWings</strong><button type="button" data-bag aria-controls="amsterdam-preview-bag" aria-expanded="false">Bag (0)</button></header>
+<div class="introduction"><p class="preview-label">Shop preview · Sample prices</p><h1>From the workshop</h1><p>Sewing patterns to make at home and small handmade pieces.</p></div>
+<aside id="amsterdam-preview-bag" hidden aria-labelledby="amsterdam-preview-bag-heading"><h2 id="amsterdam-preview-bag-heading">Demo bag</h2><ul></ul><p data-total aria-live="polite">Your bag is empty.</p><p>Checkout is disabled in this preview.</p></aside>
+<div class="catalog">
+<div class="filters" role="group" aria-label="Filter products">
+<button type="button" data-filter="all" aria-pressed="true">All items</button><button type="button" data-filter="digital" aria-pressed="false">Digital patterns</button><button type="button" data-filter="physical" aria-pressed="false">Handmade pieces</button>
+</div>
+<div class="products">
+<article data-kind="digital" data-price="6"><img src="assets/photos/corset-front.webp" alt="Cream and blue detachable sleeves with dark ribbon lacing"><div class="listing"><span class="type">Digital pattern concept · Testing pending</span><h3>Lace-Up Detached Sleeves</h3><p>€6.00</p><button class="add" type="button" data-add>Add to demo bag</button></div></article>
+<article data-kind="physical" data-price="24"><img src="assets/photos/pouch-on-wood.webp" alt="Blue and cream quilted floral zipper pouch on wood"><div class="listing"><span class="type">Handmade piece</span><h3>Quilted Zipper Pouch</h3><p>€24.00</p><button class="add" type="button" data-add>Add to demo bag</button></div></article>
+<article data-kind="physical" data-price="8"><img src="assets/photos/bookmark-flat.webp" alt="Blue and burgundy fabric corner bookmark"><div class="listing"><span class="type">Handmade piece</span><h3>Fabric Corner Bookmark</h3><p>€8.00</p><button class="add" type="button" data-add>Add to demo bag</button></div></article>
+<article data-kind="physical" data-price="15"><img src="assets/photos/crochet-mushroom.webp" alt="Mint-green crocheted mushroom with pink spots"><div class="listing"><span class="type">Handmade piece</span><h3>Crochet Mushroom Holder</h3><p>€15.00</p><button class="add" type="button" data-add>Add to demo bag</button></div></article>
+<article data-kind="physical" data-price="18"><img src="assets/photos/plaid-turtle.webp" alt="Plaid fabric turtle with blue flippers and button eyes"><div class="listing"><span class="type">Handmade piece</span><h3>Fabric Turtle</h3><p>€18.00</p><button class="add" type="button" data-add>Add to demo bag</button></div></article>
+</div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("amsterdam-shop-preview");
+  const filters = [...root.querySelectorAll("[data-filter]")];
+  const articles = [...root.querySelectorAll("article")];
+  const bag = root.querySelector("aside");
+  const bagButton = root.querySelector("[data-bag]");
+  const list = bag.querySelector("ul");
+  const quantities = new Map();
+  const displayPrice = new Intl.NumberFormat("en-IE", {style:"currency", currency:"EUR"});
+  bagButton.addEventListener("click", () => {
+    bag.hidden = !bag.hidden;
+    bagButton.setAttribute("aria-expanded", String(!bag.hidden));
+  });
+  filters.forEach(button => button.addEventListener("click", () => {
+    filters.forEach(filter => filter.setAttribute("aria-pressed", String(filter === button)));
+    articles.forEach(article => { article.hidden = button.dataset.filter !== "all" && article.dataset.kind !== button.dataset.filter; });
+  }));
+  function renderBag() {
+    list.replaceChildren();
+    let count = 0;
+    let total = 0;
+    for (const [article, quantity] of quantities) {
+      count += quantity;
+      total += quantity * Number(article.dataset.price);
+      const item = document.createElement("li");
+      const name = article.querySelector("h3").textContent;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", "Remove one " + name);
+      remove.addEventListener("click", () => {
+        if (quantity === 1) quantities.delete(article);
+        else quantities.set(article, quantity - 1);
+        renderBag();
+        (list.querySelector("button") || bagButton).focus();
+      });
+      item.append(name + " × " + quantity, remove);
+      list.append(item);
+    }
+    bagButton.textContent = "Bag (" + count + ")";
+    bag.querySelector("[data-total]").textContent = count ? "Sample subtotal " + displayPrice.format(total) : "Your bag is empty.";
+  }
+  articles.forEach(article => {
+    const button = article.querySelector("[data-add]");
+    button.setAttribute("aria-label", "Add " + article.querySelector("h3").textContent + " to demo bag");
+    button.addEventListener("click", () => {
+      quantities.set(article, (quantities.get(article) || 0) + 1);
+      renderBag();
+    });
+  });
+})();
+</script>
+</div>
+</body></html>
