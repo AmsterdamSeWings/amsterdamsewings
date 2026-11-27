@@ -18,13 +18,19 @@ export const projects = [
     id: "lace-up-corset", category: "sewing", title: "Lace-up corset top",
     description: "A handmade corset top in cream fabric with blue motifs and dark-blue ribbon lacing, paired with matching detachable sleeves.",
     materials: "Cream fabric with blue motifs and dark-blue ribbons.",
-    photos: [],
+    photos: [
+      { src: "assets/photos/corset-front.webp", alt: "Front of the cream and blue corset with dark-blue ribbon lacing" },
+      { src: "assets/photos/corset-back.webp", alt: "Back of the corset showing the blue motifs and cream shoulder straps" },
+    ],
   },
   {
     id: "detached-sleeves", category: "sewing", title: "Detachable lace-up sleeves",
     description: "Detachable sleeves made to match the lace-up corset top, with the same cream-and-blue fabric and dark-blue ribbons.",
     materials: "Cream fabric with blue motifs and dark-blue ribbons.",
-    photos: [],
+    photos: [
+      { src: "assets/photos/corset-front.webp", alt: "Matching cream and blue sleeves with ribbon lacing down the arms" },
+      { src: "assets/photos/corset-back.webp", alt: "Side and back view of the detachable sleeves and dark-blue ribbon bows" },
+    ],
   },
   {
     id: "zipper-pouch", category: "accessories", title: "Quilted zipper pouch",
@@ -44,12 +50,19 @@ export const projects = [
   {
     id: "mushroom-holder", category: "crochet", title: "Crochet mushroom lighter holder",
     description: "A small crocheted lighter holder shaped like a woodland mushroom.",
-    photos: [],
+    photos: [
+      { src: "assets/photos/crochet-mushroom.webp", alt: "Mint-green crocheted mushroom with pink spots hanging from a branch" },
+      { src: "assets/photos/turtles-and-mushroom.webp", alt: "Crocheted mushroom holder beside two handmade fabric turtles" },
+    ],
   },
   {
     id: "fabric-turtles", category: "gifts", title: "Handmade fabric turtles",
     description: "Playful little turtles made from fabric.",
-    photos: [],
+    photos: [
+      { src: "assets/photos/turtles-on-moss.webp", alt: "Two handmade fabric turtles on a mossy log" },
+      { src: "assets/photos/plaid-turtle.webp", alt: "Plaid fabric turtle with blue flippers and button eyes" },
+      { src: "assets/photos/turtles-and-mushroom.webp", alt: "Two fabric turtles and a crocheted mushroom on a wooden surface" },
+    ],
   },
   {
     id: "upcycled-clothing", category: "sewing", title: "Upcycled & bohemian clothing",
@@ -57,6 +70,8 @@ export const projects = [
     photos: [
       { src: "assets/photos/patchwork-hoodie.webp", alt: "Patchwork hoodie with a pointed hood, spiral motif and front pocket" },
       { src: "assets/photos/paisley-top.webp", alt: "Close view of a sleeveless dark paisley top with a drawstring hem" },
+      { src: "assets/photos/bohemian-dress.webp", alt: "Layered black and cream patterned dress in a sunlit garden" },
+      { src: "assets/photos/embroidered-top.webp", alt: "Black bohemian top with embroidered red trim and patterned sleeves" },
     ],
   },
 ];
