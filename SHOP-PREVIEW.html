@@ -37,7 +37,7 @@
 <button type="button" data-filter="all" aria-pressed="true">All items</button><button type="button" data-filter="digital" aria-pressed="false">Digital patterns</button><button type="button" data-filter="physical" aria-pressed="false">Handmade pieces</button>
 </div>
 <div class="products">
-<article data-kind="digital" data-price="6"><img src="assets/photos/corset-front.webp" alt="Cream and blue detachable sleeves with dark ribbon lacing"><div class="listing"><span class="type">Digital pattern concept · Testing pending</span><h3>Lace-Up Detached Sleeves</h3><p>€6.00</p><button class="add" type="button" data-add>Add to demo bag</button></div></article>
+<article data-kind="digital"><img src="assets/photos/corset-front.webp" alt="Cream and blue detachable sleeves with dark ribbon lacing"><div class="listing"><span class="type">Free sewing pattern</span><h3>Lace-Up Detached Sleeves</h3><p>Free · Download pending pattern testing</p></div></article>
 <article data-kind="physical" data-price="24"><img src="assets/photos/pouch-on-wood.webp" alt="Blue and cream quilted floral zipper pouch on wood"><div class="listing"><span class="type">Handmade piece</span><h3>Quilted Zipper Pouch</h3><p>€24.00</p><button class="add" type="button" data-add>Add to demo bag</button></div></article>
 <article data-kind="physical" data-price="8"><img src="assets/photos/bookmark-flat.webp" alt="Blue and burgundy fabric corner bookmark"><div class="listing"><span class="type">Handmade piece</span><h3>Fabric Corner Bookmark</h3><p>€8.00</p><button class="add" type="button" data-add>Add to demo bag</button></div></article>
 <article data-kind="physical" data-price="15"><img src="assets/photos/crochet-mushroom.webp" alt="Mint-green crocheted mushroom with pink spots"><div class="listing"><span class="type">Handmade piece</span><h3>Crochet Mushroom Holder</h3><p>€15.00</p><button class="add" type="button" data-add>Add to demo bag</button></div></article>
@@ -89,6 +89,7 @@
   }
   articles.forEach(article => {
     const button = article.querySelector("[data-add]");
+    if (!button) return;
     button.setAttribute("aria-label", "Add " + article.querySelector("h3").textContent + " to demo bag");
     button.addEventListener("click", () => {
       quantities.set(article, (quantities.get(article) || 0) + 1);
