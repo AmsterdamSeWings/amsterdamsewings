@@ -2,8 +2,8 @@
 export const site = {
   instagram: "https://www.instagram.com/amsterdamsewings/",
   email: "",
-  logo: "",
-  favicon: "",
+  logo: "assets/logo.webp",
+  favicon: "assets/favicon.png",
 };
 
 export const categories = {
