@@ -1,3 +1,4 @@
+import { products } from "./shop.js";
 import { categories, patterns, projects, site } from "./content.js";
 
 function element(tag, className, label) {
@@ -134,4 +135,29 @@ for (const pattern of patterns) {
   }
   row.append(photo(project?.photos[0], "Pattern preview photo pending"), text);
   document.querySelector("#pattern-list").append(row);
+}
+
+for (const kind of ["digital", "physical"]) {
+  const group = document.querySelector(`#shop-${kind}`);
+  const cards = [];
+  for (const product of products.filter((entry) => entry.kind === kind)) {
+    let checkout;
+    try {
+      checkout = new URL(product.checkoutUrl);
+    } catch {
+      continue;
+    }
+    if (checkout.protocol !== "https:" || !product.title || !product.price) continue;
+
+    const card = element("article", "card shop-card");
+    if (product.photo) card.append(photo(product.photo));
+    card.append(element("h4", "card-title", product.title), element("p", "", product.price));
+    if (product.description) card.append(element("p", "", product.description));
+    if (product.delivery) card.append(element("p", "fine", product.delivery));
+    const link = element("a", "button", `Buy ${product.title}`);
+    link.href = checkout.href;
+    card.append(link);
+    cards.push(card);
+  }
+  if (cards.length) group.replaceChildren(...cards);
 }

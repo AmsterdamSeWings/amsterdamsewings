@@ -112,3 +112,9 @@ dialog .button {margin-top:1rem}
   object-fit:contain;
   max-height:65vh;
 }
+
+.shop-groups {display:grid; gap:2rem}
+.shop-groups h3 {margin-bottom:.75rem}
+.shop-card {padding:1rem}
+.shop-card h4 {margin:.8rem 0 .35rem}
+.shop-card .button {margin-top:.8rem}

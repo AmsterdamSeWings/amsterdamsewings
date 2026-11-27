@@ -46,3 +46,9 @@ An English-language portfolio for handmade sewing, crochet, accessories, and gif
 4. After DNS verification and certificate provisioning, enable **Enforce HTTPS** in **Settings → Pages**.
 
 The canonical and social preview URLs already use the planned custom domain. If you publish under a different permanent address, update those URLs in `index.html`. The woodland hero and social preview use a generated decorative scene.
+
+## Set up the shop
+
+Create and test a listing with your checkout provider before adding it to `assets/shop.js`. Use `kind: "digital"` for a pattern or `kind: "physical"` for a handmade item. Each listing needs a `title`, a formatted `price`, and an HTTPS `checkoutUrl`. You can also set `description`, `delivery`, and `photo` (with `src` and `alt`). Keep prices and delivery details consistent with checkout.
+
+Upload paid pattern files to your checkout provider so it can deliver them after payment. The files in this repository and on GitHub Pages are public. Set stock quantities and shipping rules with your checkout provider before activating physical listings.
