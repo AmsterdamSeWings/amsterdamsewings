@@ -45,7 +45,10 @@ export const projects = [
   {
     id: "corner-bookmarks", category: "accessories", title: "Fabric corner bookmarks",
     description: "Small sewn bookmarks that slip over the corner of a page.",
-    photos: [],
+    photos: [
+      { src: "assets/photos/bookmark-flat.webp", alt: "Blue fabric corner bookmark with a burgundy patterned fold on wood" },
+      { src: "assets/photos/bookmark-on-book.webp", alt: "Burgundy fabric bookmark slipped over the upper corner of a vintage book" },
+    ],
   },
   {
     id: "mushroom-holder", category: "crochet", title: "Crochet mushroom lighter holder",
