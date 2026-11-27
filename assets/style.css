@@ -1,0 +1,108 @@
+:root {
+  --cream:#f5efe2; --paper:#fbf7ee; --forest:#344b3f; --deep:#25382e;
+  --brown:#785a46; --gold:#c4a46a; --line:#ded3bd;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  font: 100%/1.6 "DM Sans", system-ui, sans-serif;
+  color:var(--deep); background:var(--cream);
+}
+*, *::before, *::after {box-sizing:border-box}
+body {margin:0}
+a {color:inherit}
+button {font:inherit; color:inherit}
+:focus-visible {outline:3px solid #56758b; outline-offset:4px}
+[hidden] {display:none !important}
+h1,h2,h3,p {margin:0}
+h1,h2,h3,.brand,.card-title {font-family:var(--serif); font-weight:600; line-height:1}
+h2 {font-size:clamp(2.7rem,7vw,4.7rem); letter-spacing:-.035em; margin-bottom:.75rem}
+h3 {font-size:1.85rem}
+p + p {margin-top:1rem}
+.wrap {width:min(100% - 2.5rem, 72rem); margin-inline:auto}
+.section {padding-block:clamp(3.3rem,8vw,6.5rem)}
+.sr-only,.skip:not(:focus) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.skip:focus {position:absolute; top:.5rem; left:.5rem; z-index:2; background:var(--paper); padding:.6rem 1rem}
+.header {background:var(--paper); border-bottom:1px solid var(--line)}
+.top,.footer {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:.65rem 1.8rem; padding-block:.9rem}
+.brand {font-size:clamp(1.65rem,4vw,2.2rem); text-decoration:none; display:inline-flex; align-items:center; gap:.6rem}
+.logo {border-radius:50%; object-fit:contain}
+nav {display:flex; flex-wrap:wrap; gap:.1rem clamp(.8rem,3vw,2rem)}
+nav a {font-size:.9rem; text-decoration:none; padding-block:.45rem}
+nav a:hover,.text-link:hover {text-decoration:underline; text-underline-offset:.24em}
+.hero {
+  background:linear-gradient(90deg,#18251ce8,#19271e86 60%,#17231c35),url("woodland.jpg") center 56% / cover,#29382c;
+  color:var(--paper);
+}
+.hero-inner {min-height:clamp(30rem,57vw,39rem); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding-block:4.5rem}
+.eyebrow {font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#6b513b; margin-bottom:.65rem}
+.ornament {color:#efcf93}
+.ornament span {font-size:1.2rem; margin-inline:.25rem}
+h1 {font-size:clamp(2.55rem,9vw,7.1rem); letter-spacing:-.045em}
+.subtitle {font:italic 500 clamp(1.75rem,4.4vw,3.15rem)/1.15 var(--serif); color:#f3dfb7; margin:.55rem 0 .85rem}
+.hero p:not(.eyebrow,.subtitle) {max-width:28rem; margin:0}
+.actions {display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin-top:1.65rem}
+.button {background:var(--forest); color:white; display:inline-flex; align-items:center; justify-content:center; min-height:2.9rem; padding:.65rem 1.03rem; border:1px solid transparent; border-radius:.2rem; text-decoration:none; font-weight:700; font-size:.9rem; transition:background .18s,color .18s}
+.button:hover {background:var(--deep)}
+.button.light {background:var(--cream); color:var(--deep)}
+.button.light:hover {background:#efdaa9}
+.button.outline {background:transparent; border-color:#f5efe2a8}
+.button.outline:hover {background:#ffffff25}
+.hero :focus-visible,.contact :focus-visible {outline-color:#efcf93}
+.section-intro {margin-bottom:1.6rem}
+.filters {display:flex; flex-wrap:wrap; gap:.48rem; margin-bottom:1.35rem}
+.filter {border:1px solid #aa9e87; background:transparent; border-radius:3rem; padding:.38rem .8rem; min-height:2.75rem; font-size:.88rem; cursor:pointer}
+.filter:hover {background:#e8dfce}
+.filter[aria-pressed=true] {background:var(--forest); border-color:var(--forest); color:#fff}
+.gallery,.detail-photos {display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.card {min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:.3rem; transition:box-shadow .18s}
+.card:hover {box-shadow:0 .45rem 1.2rem #33291420}
+.project-link {border:0; background:none; display:block; width:100%; text-align:left; padding:.48rem; cursor:pointer}
+.card-copy {display:block; padding:.8rem .55rem 1rem}
+.card-copy span {display:block}
+.card-title {font-size:1.65rem}
+.photo {width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:.15rem}
+.placeholder {
+  color:var(--deep); --cloth:#e7d8b9;
+  background:repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 6px),
+             repeating-linear-gradient(-45deg,#3331 0 1px,transparent 1px 6px),var(--cloth);
+  display:grid; place-items:center; padding:.6rem; text-align:center;
+}
+.sewing .placeholder {--cloth:#c8d5d7}
+.accessories .placeholder {--cloth:#e5cabb}
+.crochet .placeholder {--cloth:#dfcc93}
+.gifts .placeholder {--cloth:#ced7bb}
+.photo-label {background:var(--paper); padding:.25rem .55rem; border:1px solid #785a4660; font-size:.8rem; border-radius:.15rem}
+.band {background:#ebe5d5; border-block:1px solid var(--line)}
+.pattern {display:grid; gap:1rem; background:var(--paper); border:1px solid var(--line); padding:.6rem; margin-top:1rem}
+.pattern-copy {padding:.7rem}
+.pattern-copy h3 {margin-bottom:.65rem}
+.measurements {display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem; margin:1rem 0}
+.measurements div {border-top:1px solid var(--line); padding-top:.35rem}
+.measurements dd {margin:0; font-weight:700}
+.fine,.pending {font-size:.88rem}
+.pending {font-weight:700; color:#70543b}
+.about {display:grid; gap:2rem; align-items:center}
+.about-mark {min-height:11rem; display:flex; justify-content:center; align-items:center; gap:1rem; color:#9a7850; font:3rem/1 var(--serif); border:1px solid var(--line); background:radial-gradient(ellipse,#fdf7e8,var(--cream))}
+.about p:not(.eyebrow) {max-width:40rem}
+.text-link {font-weight:700; text-underline-offset:.2em}
+.contact {text-align:center; background:var(--forest); color:var(--cream)}
+.contact .actions {justify-content:center}
+.contact p:not(.eyebrow) {max-width:35rem; margin:auto}
+footer {background:var(--paper)}
+.footer {font-size:.9rem}
+.footer .brand {font-size:1.65rem}
+dialog {width:min(44rem,calc(100% - 1.5rem)); max-height:90vh; padding:clamp(1rem,4vw,2rem); background:var(--paper); color:var(--deep); border:1px solid var(--line); border-radius:.3rem}
+dialog::backdrop {background:#15241ad5}
+dialog h2 {font-size:clamp(2rem,5vw,3.6rem)}
+dialog h3 {font-size:1.5rem; margin-top:1rem}
+dialog form {display:flex; justify-content:flex-end}
+dialog .button {margin-top:1rem}
+.close {width:2.75rem; height:2.75rem; border:1px solid var(--line); border-radius:50%; background:var(--cream); font-size:1.6rem; line-height:1; cursor:pointer}
+.detail-photos {margin-block:.8rem}
+@media(min-width:42rem) {
+  .pattern {grid-template-columns:2fr 3fr; gap:1.2rem; align-items:center}
+  .measurements {grid-template-columns:repeat(4,1fr)}
+  .about {grid-template-columns:2fr 3fr}
+  .about-mark {min-height:20rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {transition:none !important; animation:none !important; scroll-behavior:auto !important}
+}
