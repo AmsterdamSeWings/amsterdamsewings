@@ -1,4 +1,47 @@
-import { categories, patterns, projects, site } from "./content.js";
+import { categories as englishCategories, patterns as englishPatterns, projects as englishProjects, site } from "./content.js";
+import * as dutch from "./content-nl.js";
+
+const isDutch = document.documentElement.lang === "nl";
+const categories = isDutch ? dutch.categories : englishCategories;
+const projects = isDutch ? englishProjects.map((project) => {
+  const translation = dutch.projectText[project.id];
+  if (!translation) return project;
+  const { alt, ...text } = translation;
+  return {
+    ...project,
+    ...text,
+    photos: project.photos.map((photo, index) => ({ ...photo, alt: alt[index] ?? photo.alt })),
+  };
+}) : englishProjects;
+const patterns = isDutch ? englishPatterns.map((pattern) => {
+  const translation = dutch.patternText[pattern.projectId];
+  if (!translation) return pattern;
+  const { measurementLabels, ...text } = translation;
+  return {
+    ...pattern,
+    ...text,
+    measurements: pattern.measurements?.map(([label, value], index) => [measurementLabels[index] ?? label, value]),
+  };
+}) : englishPatterns;
+const ui = isDutch ? dutch.ui : {
+  photo: "Project photo pending",
+  overview: "Overview photo pending",
+  detail: "Detail photo pending",
+  inquiry: "Inquire about this project",
+  instagram: "Inquire on Instagram",
+  materials: "Materials",
+  process: "Process notes",
+  all: "All creations",
+  shown: count => `${count} creations shown.`,
+  download: "Download the PDF",
+  pending: "PDF pending final testing and verification",
+  patternPhoto: "Pattern preview photo pending",
+  emailCopy: "Have a question about a creation or an idea for a collaboration? Reach out by email or Instagram.",
+};
+
+function siteUrl(path) {
+  return new URL(path, new URL("../", import.meta.url)).href;
+}
 
 function element(tag, className, label) {
   const node = document.createElement(tag);
@@ -7,7 +50,7 @@ function element(tag, className, label) {
   return node;
 }
 
-function photo(photoData, label = "Project photo pending") {
+function photo(photoData, label = ui.photo) {
   const placeholder = element("span", "photo placeholder");
   placeholder.append(element("span", "photo-label", label));
   if (!photoData) return placeholder;
@@ -17,7 +60,7 @@ function photo(photoData, label = "Project photo pending") {
   image.loading = "lazy";
   image.decoding = "async";
   image.addEventListener("error", () => image.replaceWith(placeholder), { once: true });
-  image.src = photoData.src;
+  image.src = siteUrl(photoData.src);
   return image;
 }
 
@@ -29,7 +72,7 @@ if (site.email) {
   email.href = `mailto:${site.email}`;
   email.hidden = false;
   document.querySelector("#contact-copy").textContent =
-    "Have a question about a creation or an idea for a collaboration? Reach out by email or Instagram.";
+    ui.emailCopy;
 }
 if (site.logo) {
   const logo = element("img", "logo");
@@ -37,13 +80,13 @@ if (site.logo) {
   logo.width = 65;
   logo.height = 65;
   logo.addEventListener("error", () => logo.remove(), { once: true });
-  logo.src = site.logo;
+  logo.src = siteUrl(site.logo);
   document.querySelector("[data-brand]").prepend(logo);
 }
 if (site.favicon) {
   const favicon = element("link");
   favicon.rel = "icon";
-  favicon.href = site.favicon;
+  favicon.href = siteUrl(site.favicon);
   document.head.append(favicon);
 }
 
@@ -60,19 +103,19 @@ function openProject(project, control) {
   const photos = element("div", "detail-photos");
   photos.append(...(project.photos.length
     ? project.photos.map((item) => photo(item))
-    : [photo(null, "Overview photo pending"), photo(null, "Detail photo pending")]));
-  const inquiry = element("a", "button", "Inquire about this project");
+    : [photo(null, ui.overview), photo(null, ui.detail)]));
+  const inquiry = element("a", "button", ui.inquiry);
   inquiry.href = site.email
     ? `mailto:${site.email}?subject=${encodeURIComponent(project.title)}`
     : site.instagram;
-  if (!site.email) inquiry.textContent = "Inquire on Instagram";
+  if (!site.email) inquiry.textContent = ui.instagram;
   content.replaceChildren(element("p", "eyebrow", categories[project.category]), heading, photos,
     element("p", "", project.description));
   if (project.materials) {
-    content.append(element("h3", "", "Materials"), element("p", "", project.materials));
+    content.append(element("h3", "", ui.materials), element("p", "", project.materials));
   }
   if (project.notes) {
-    content.append(element("h3", "", "Process notes"), element("p", "", project.notes));
+    content.append(element("h3", "", ui.process), element("p", "", project.notes));
   }
   content.append(inquiry);
   dialog.showModal();
@@ -94,10 +137,10 @@ function renderGallery(category) {
     card.append(button);
     return card;
   }));
-  document.querySelector("#results").textContent = `${shown.length} creations shown.`;
+  document.querySelector("#results").textContent = ui.shown(shown.length);
 }
 
-for (const [id, label] of [["all", "All creations"], ...Object.entries(categories)]) {
+for (const [id, label] of [["all", ui.all], ...Object.entries(categories)]) {
   const button = element("button", "filter", label);
   button.type = "button";
   button.setAttribute("aria-pressed", String(id === "all"));
@@ -125,13 +168,13 @@ for (const pattern of patterns) {
   if (measurements.children.length) text.append(measurements);
   if (pattern.notes) text.append(element("p", "fine", pattern.notes));
   if (pattern.pdf) {
-    const link = element("a", "button", "Download the PDF");
-    link.href = pattern.pdf;
+    const link = element("a", "button", ui.download);
+    link.href = siteUrl(pattern.pdf);
     link.download = "";
     text.append(link);
   } else {
-    text.append(element("p", "pending", "PDF pending final testing and verification"));
+    text.append(element("p", "pending", ui.pending));
   }
-  row.append(photo(project?.photos[0], "Pattern preview photo pending"), text);
+  row.append(photo(project?.photos[0], ui.patternPhoto), text);
   document.querySelector("#pattern-list").append(row);
 }

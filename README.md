@@ -46,3 +46,7 @@ An English-language portfolio for handmade sewing, crochet, accessories, and gif
 4. After DNS verification and certificate provisioning, enable **Enforce HTTPS** in **Settings → Pages**.
 
 The canonical and social preview URLs already use the planned custom domain. If you publish under a different permanent address, update those URLs in `index.html`. The woodland hero and social preview use a generated decorative scene.
+
+## English and Dutch content
+
+English is at `/` and Dutch is at `/nl/`. Use the language link in the navigation to switch between them. Update page copy in both `index.html` files. Shared project data and image paths live in `assets/content.js`. Add Dutch project text and image descriptions in `assets/content-nl.js` using the same project ID and photo order. The Dutch pattern copy uses the same project ID as its English counterpart. Both pages use the same styles, images, contact settings, and free-pattern download configuration.
